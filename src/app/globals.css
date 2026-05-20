@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-void: #050508;
+  --accent: #00e5ff;
+  --accent2: #7c4dff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg-void);
+  color: #e8edf7;
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply rounded-2xl border border-white/[0.08] bg-panel backdrop-blur-glass shadow-glass;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent via-glow to-accent2 bg-clip-text text-transparent;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .scan-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(0, 229, 255, 0.04) 50%,
+      transparent 100%
+    );
+    animation: scan-line 3s linear infinite;
+    pointer-events: none;
+  }
+}
+
+/* Custom scrollbar for panels */
+.panel-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.panel-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.3);
+  border-radius: 4px;
+}
